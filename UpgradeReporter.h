@@ -1,17 +1,29 @@
+#include "LogParser.h"
+#include <filesystem>
+#include <array>
 #include <fstream>
 #include <string>
 #include <vector>
-#include "LogParser.h"
 
 class UpgradeReporter {
 public:
-    void generateReport(LogParser& parser,
-                        std::istream& input,
-                        const std::string& date = "");
+  class LogCandidate {
+  public:
+    const std::string path;
+    const std::string_view osName;
+  };
 
-    void display() const;
+  const std::string readOsId() const;
+  void generateReport(LogParser &parser, std::istream &input,
+                      const std::string &date = "");
+  void display() const;
+  std::ifstream openHistoryLog(const std::string &osId) const;  
 
 private:
-    std::string latestDate;
-    std::vector<UpgradeTransaction> transactions;
-};  
+  inline static const std::array<LogCandidate, 3> candidates{
+      LogCandidate{"/var/log/apt/history.log", "ubuntu"},
+      LogCandidate{"/var/log/pacman.log", "arch"},
+      LogCandidate{"/var/log/apt/history.log", "debian"}};
+  std::string latestDate;
+  std::vector<UpgradeTransaction> transactions;
+};

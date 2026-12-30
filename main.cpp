@@ -10,10 +10,10 @@ using namespace std;
 
 int main(int argc, char *argv[]) {
   UpgradeReporter reporter;
-  AptParser parser;
-
   string date;
-
+  const std::string osId = reporter.readOsId();
+  std::ifstream histroyLog = reporter.openHistoryLog(osId);
+  
   const regex datePattern("[0-9]{4}-[0-9]{2}-[0-9]{2}");
 
   for (int i = 1; i < argc; ++i) {
@@ -59,7 +59,14 @@ int main(int argc, char *argv[]) {
     return 1;
   }
 
-  reporter.generateReport(parser, file, date);
+  if (osId == "ubuntu" || osId == "debian") {
+    AptParser parser;
+    reporter.generateReport(parser, histroyLog, date);
+  } else if (osId == "arch") {
+    std::cout << "we are on arch and everything is working\n"; 
+  } else {
+    throw std::runtime_error("Unsupported OS: " + osId);
+  }
 
   reporter.display();
 

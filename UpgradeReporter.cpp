@@ -1,12 +1,15 @@
 #include "UpgradeReporter.h"
 
+#include <fstream>
 #include <iostream>
+#include <stdexcept>
+#include <string>
 #include <utility>
 
 void UpgradeReporter::generateReport(LogParser &parser,
                                      std::istream &input,
                                      const std::string &date) {
-
+  
   transactions.clear();
   latestDate.clear();
 
@@ -55,4 +58,40 @@ void UpgradeReporter::display() const {
 
     std::cout << '\n';
   }
+}
+
+std::ifstream UpgradeReporter::openHistoryLog(const std::string &osId) const {
+  for (const auto &candidate : candidates) {
+    if (candidate.osName == osId) {
+      std::ifstream historyLog(candidate.path);
+
+      if (historyLog.is_open()) {
+        return historyLog;
+      } else {
+        throw(std::runtime_error("Could not open history log"));
+      }
+    }
+  }
+  throw(std::runtime_error("Could not find matching history log"));
+}
+
+const std::string UpgradeReporter::readOsId() const {
+  std::ifstream osRelease("/etc/os-release");
+
+   if (!osRelease.is_open()) {
+        throw std::runtime_error("Could not open /etc/os-release");
+    }
+
+    std::string line;
+    while (std::getline(osRelease, line)) {
+        if (line.find("ID=") != 0) {
+            continue;
+        }
+
+        std::string id = line.substr(3);
+
+        return id;
+    }
+
+    throw std::runtime_error("ID field not found in /etc/os-release");
 }
