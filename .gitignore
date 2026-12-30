@@ -1,0 +1,17 @@
+# Build directories
+/build/
+/cmake-build-*/
+
+# Compiled executables
+/a.out
+/homelab-update-report
+
+# Object files
+*.o
+
+# Debian packages
+*.deb
+
+# Editor temporary files
+*~
+*.swp
