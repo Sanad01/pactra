@@ -4,7 +4,7 @@
 
 # Compiled executables
 /a.out
-/homelab-update-report
+/pactra
 
 # Object files
 *.o
@@ -15,3 +15,6 @@
 # Editor temporary files
 *~
 *.swp
+
+# Extra
+/compile_commands.json
