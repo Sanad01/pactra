@@ -1,5 +1,8 @@
+#pragma once
+
 #include "LogParser.h"
-#include <filesystem>
+
+#include <string_view>
 #include <array>
 #include <fstream>
 #include <string>

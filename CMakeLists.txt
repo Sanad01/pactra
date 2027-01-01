@@ -9,7 +9,7 @@ project(pactra
 add_executable(pactra
     src/main.cpp
     src/AptParser.cpp
-    src/LogParser.cpp
+    src/UpgradeTransaction.cpp
     src/UpgradeReporter.cpp
 )
 

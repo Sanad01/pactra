@@ -1,4 +1,6 @@
-#include "LogParser.h"
+#include "UpgradeTransaction.h"
+
+#include <utility>
 
 PackageUpgrade::PackageUpgrade(const std::string &packageName,
                                const std::string &oldVersion,
